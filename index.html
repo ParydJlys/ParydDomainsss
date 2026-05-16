@@ -2,8 +2,8 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Preview IG - Rapor Digital</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Preview IG - Rapor Digital (Mobile)</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         * {
@@ -14,133 +14,181 @@
 
         body {
             min-height: 100vh;
+            background: #0a0a0a;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #0a0a0a;
-            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            padding: 40px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Poppins', sans-serif;
+            padding: 0;
         }
 
-        /* IG POST CARD */
-        .ig-post {
-            width: 1080px;
-            max-width: 100%;
+        /* CONTAINER UTAMA - SESUAI LAYAR HP */
+        .ig-container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
             background: linear-gradient(145deg, #0b0b14 0%, #120b1a 50%, #0a0a0f 100%);
-            border-radius: 48px;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(147,51,234,0.2);
+            box-shadow: 0 0 0 1px rgba(147,51,234,0.2);
         }
 
-        /* GLOW ORBS */
+        /* UKURAN OTOMATIS (Story atau Feed) */
+        .ig-story {
+            width: 100%;
+            aspect-ratio: 9 / 16; /* Rasio Story 9:16 */
+            position: relative;
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+
+        .ig-feed {
+            width: 100%;
+            aspect-ratio: 1 / 1; /* Rasio Feed 1:1 */
+            position: relative;
+            overflow-y: auto;
+        }
+
+        /* Scroll halus */
+        .ig-story::-webkit-scrollbar, .ig-feed::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* KONTEN DALAM */
+        .content {
+            position: relative;
+            z-index: 10;
+            padding: 8% 7%;
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* ORBS BACKGROUND */
         .orb-1 {
             position: absolute;
-            width: 500px;
-            height: 500px;
+            width: 250px;
+            height: 250px;
             background: radial-gradient(circle, rgba(147,51,234,0.25), transparent);
             border-radius: 50%;
-            top: -200px;
-            right: -150px;
+            top: -80px;
+            right: -80px;
             animation: float 20s infinite;
         }
 
         .orb-2 {
             position: absolute;
-            width: 400px;
-            height: 400px;
+            width: 200px;
+            height: 200px;
             background: radial-gradient(circle, rgba(236,72,153,0.2), transparent);
             border-radius: 50%;
-            bottom: -150px;
-            left: -150px;
+            bottom: -60px;
+            left: -60px;
             animation: float 25s infinite reverse;
         }
 
         .orb-3 {
             position: absolute;
-            width: 300px;
-            height: 300px;
+            width: 150px;
+            height: 150px;
             background: radial-gradient(circle, rgba(124,58,237,0.15), transparent);
             border-radius: 50%;
-            top: 40%;
-            left: 20%;
+            top: 30%;
+            left: -40px;
             animation: pulse 8s infinite;
         }
 
         @keyframes float {
             0%, 100% { transform: translate(0, 0); }
-            50% { transform: translate(30px, 20px); }
+            50% { transform: translate(20px, 15px); }
         }
 
         @keyframes pulse {
             0%, 100% { opacity: 0.3; transform: scale(1); }
-            50% { opacity: 0.8; transform: scale(1.1); }
+            50% { opacity: 0.6; transform: scale(1.1); }
         }
 
-        /* CONTENT */
-        .content {
-            position: relative;
-            z-index: 10;
-            padding: 50px 45px;
-        }
-
-        /* HEADER */
-        .header {
-            text-align: center;
-            margin-bottom: 35px;
-        }
-
+        /* BADGE */
         .badge {
             display: inline-block;
             background: rgba(124,58,237,0.2);
             backdrop-filter: blur(10px);
-            padding: 6px 16px;
+            padding: 4px 14px;
             border-radius: 40px;
-            font-size: 12px;
-            font-weight: 500;
+            font-size: 10px;
+            font-weight: 600;
             color: #c084fc;
             border: 1px solid rgba(147,51,234,0.3);
-            margin-bottom: 20px;
-            letter-spacing: 1px;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
         }
 
+        /* HEADER */
         .header h1 {
-            font-size: 58px;
+            font-size: clamp(28px, 8vw, 44px);
             font-weight: 800;
             background: linear-gradient(135deg, #c084fc, #ec4899, #a855f7);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            letter-spacing: -1px;
-            margin-bottom: 10px;
+            line-height: 1.2;
+            margin-bottom: 5px;
         }
 
-        .header .sub {
+        .sub {
             color: #9ca3af;
-            font-size: 18px;
-            letter-spacing: 2px;
+            font-size: clamp(11px, 3.5vw, 14px);
+            letter-spacing: 0.5px;
         }
 
-        /* MOCKUP AREA */
-        .mockup-area {
+        /* STATS MINI */
+        .stats-mini {
+            display: flex;
+            gap: 12px;
+            margin: 25px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-mini {
+            background: rgba(124,58,237,0.12);
+            border-radius: 20px;
+            padding: 10px 16px;
+            text-align: center;
+            flex: 1;
+            min-width: 80px;
+            border: 1px solid rgba(147,51,234,0.2);
+        }
+
+        .stat-number {
+            font-size: clamp(20px, 6vw, 28px);
+            font-weight: 700;
+            color: #c084fc;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            color: #9ca3af;
+        }
+
+        /* MOCKUP SIMPLE */
+        .mockup-simple {
             background: rgba(0,0,0,0.4);
-            backdrop-filter: blur(10px);
-            border-radius: 32px;
-            padding: 25px;
-            margin: 30px 0;
+            backdrop-filter: blur(8px);
+            border-radius: 24px;
+            padding: 16px;
+            margin: 15px 0;
             border: 1px solid rgba(147,51,234,0.3);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
         }
 
         .mockup-header {
             display: flex;
-            gap: 8px;
-            margin-bottom: 20px;
+            gap: 6px;
+            margin-bottom: 12px;
         }
-
         .mockup-dot {
-            width: 12px;
-            height: 12px;
+            width: 10px;
+            height: 10px;
             border-radius: 50%;
             background: #f87171;
         }
@@ -148,330 +196,272 @@
         .mockup-dot:nth-child(3) { background: #34d399; }
 
         .mockup-screen {
-            background: linear-gradient(135deg, #1a0b2e, #0d0d1a);
-            border-radius: 20px;
-            padding: 25px;
-            text-align: center;
+            background: rgba(26,11,46,0.6);
+            border-radius: 16px;
+            padding: 16px;
         }
 
-        .stats {
+        .stat-row {
             display: flex;
-            justify-content: space-around;
-            gap: 15px;
-            flex-wrap: wrap;
-            margin-bottom: 25px;
+            gap: 10px;
+            justify-content: space-between;
+            margin-bottom: 15px;
         }
-
-        .stat-card {
+        .stat-card-sm {
             background: rgba(124,58,237,0.15);
-            border-radius: 20px;
-            padding: 15px 20px;
-            flex: 1;
-            min-width: 100px;
+            border-radius: 14px;
+            padding: 10px;
             text-align: center;
-            border: 1px solid rgba(147,51,234,0.2);
+            flex: 1;
         }
-
-        .stat-number {
-            font-size: 28px;
+        .stat-number-sm {
+            font-size: 20px;
             font-weight: 700;
             color: #c084fc;
         }
-
-        .stat-label {
-            font-size: 12px;
+        .stat-label-sm {
+            font-size: 9px;
             color: #9ca3af;
         }
 
-        .mockup-chart {
-            height: 60px;
-            background: rgba(124,58,237,0.1);
-            border-radius: 12px;
-            margin-top: 15px;
+        .chart-bars {
             display: flex;
-            align-items: center;
-            justify-content: center;
             gap: 8px;
+            justify-content: center;
+            margin-top: 10px;
         }
-
-        .chart-bar {
-            width: 60px;
-            height: 35px;
+        .bar {
+            width: 30px;
             background: linear-gradient(180deg, #7c3aed, #ec4899);
             border-radius: 8px;
+            height: 30px;
         }
 
         /* FEATURES GRID */
         .features {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-            margin: 35px 0;
+            gap: 12px;
+            margin: 20px 0;
         }
 
         .feature {
             background: rgba(124,58,237,0.08);
-            border-radius: 20px;
-            padding: 16px 20px;
+            border-radius: 18px;
+            padding: 12px;
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 10px;
             backdrop-filter: blur(5px);
             border: 1px solid rgba(147,51,234,0.15);
-            transition: all 0.3s;
-        }
-
-        .feature:hover {
-            transform: translateY(-3px);
-            background: rgba(124,58,237,0.15);
-            border-color: rgba(236,72,153,0.4);
         }
 
         .feature-icon {
-            width: 44px;
-            height: 44px;
+            width: 38px;
+            height: 38px;
             background: linear-gradient(135deg, #7c3aed, #ec4899);
-            border-radius: 16px;
+            border-radius: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 22px;
+            font-size: 18px;
             color: white;
         }
 
         .feature-text h4 {
-            font-size: 15px;
+            font-size: 13px;
             font-weight: 600;
             color: white;
-            margin-bottom: 4px;
         }
-
         .feature-text p {
-            font-size: 12px;
+            font-size: 10px;
             color: #9ca3af;
         }
 
         /* TECH STACK */
         .tech-section {
-            text-align: center;
-            margin: 35px 0;
+            margin: 15px 0;
         }
-
         .tech-title {
-            font-size: 14px;
+            font-size: 12px;
             color: #c084fc;
-            letter-spacing: 2px;
-            margin-bottom: 20px;
+            text-align: center;
+            margin-bottom: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 8px;
         }
-
         .tech-title::before, .tech-title::after {
             content: '';
-            width: 40px;
+            width: 30px;
             height: 1px;
             background: linear-gradient(90deg, transparent, #7c3aed, transparent);
         }
-
         .tech-stack {
             display: flex;
-            justify-content: center;
-            gap: 15px;
             flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
         }
-
         .tech-item {
             background: rgba(124,58,237,0.12);
-            backdrop-filter: blur(10px);
-            padding: 10px 24px;
-            border-radius: 50px;
-            font-size: 14px;
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 11px;
             font-weight: 500;
             color: #e5e7eb;
             border: 1px solid rgba(147,51,234,0.25);
-            transition: all 0.3s;
         }
-
         .tech-item i {
-            margin-right: 8px;
+            margin-right: 5px;
             color: #c084fc;
-        }
-
-        .tech-item:hover {
-            transform: translateY(-2px);
-            border-color: #ec4899;
-            background: rgba(236,72,153,0.15);
         }
 
         /* FOOTER */
         .footer {
             text-align: center;
-            margin-top: 30px;
-            padding-top: 25px;
+            margin-top: 15px;
+            padding-top: 15px;
             border-top: 1px solid rgba(147,51,234,0.2);
         }
-
         .developer-name {
-            font-size: 24px;
+            font-size: 16px;
             font-weight: 700;
             background: linear-gradient(135deg, #fff, #c084fc);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
         }
-
         .developer-role {
-            font-size: 14px;
+            font-size: 11px;
             color: #ec4899;
-            margin: 5px 0;
         }
-
         .quote {
-            font-size: 12px;
+            font-size: 9px;
             color: #6b7280;
-            margin-top: 15px;
+            margin-top: 8px;
         }
-
-        .quote i {
+        .heart {
             color: #ec4899;
         }
 
-        /* DECORATIVE ELEMENTS */
-        .decor-line {
-            position: absolute;
-            bottom: 30px;
-            right: 30px;
-            width: 100px;
-            height: 100px;
-            border-right: 2px solid rgba(147,51,234,0.2);
-            border-bottom: 2px solid rgba(147,51,234,0.2);
-            border-radius: 0 0 30px 0;
-            z-index: 5;
-        }
-
-        /* RESPONSIVE */
-        @media (max-width: 600px) {
-            .content {
-                padding: 30px 25px;
-            }
-            .header h1 {
-                font-size: 40px;
-            }
-            .features {
-                grid-template-columns: 1fr;
-            }
+        /* Scroll fix */
+        .scrollable {
+            overflow-y: auto;
+            max-height: 100%;
         }
     </style>
 </head>
 <body>
-    <div class="ig-post">
-        <!-- ORBS BACKGROUND -->
+    <!-- PAKAI YANG INI UNTUK INSTAGRAM STORY (9:16) -->
+    <div class="ig-container ig-story">
         <div class="orb-1"></div>
         <div class="orb-2"></div>
         <div class="orb-3"></div>
-        <div class="decor-line"></div>
-
+        
         <div class="content">
-            <!-- BADGE -->
-            <div class="header">
+            <!-- HEADER -->
+            <div>
                 <div class="badge">
                     <i class="fas fa-graduation-cap"></i> LATEST PROJECT
                 </div>
-                <h1>📘 RAPOR DIGITAL</h1>
-                <div class="sub">Student Management System</div>
-            </div>
-
-            <!-- MOCKUP DASHBOARD -->
-            <div class="mockup-area">
-                <div class="mockup-header">
-                    <div class="mockup-dot"></div>
-                    <div class="mockup-dot"></div>
-                    <div class="mockup-dot"></div>
+                <div class="header">
+                    <h1>📘 RAPOR DIGITAL</h1>
+                    <div class="sub">Student Management System</div>
                 </div>
-                <div class="mockup-screen">
-                    <div class="stats">
-                        <div class="stat-card">
-                            <div class="stat-number">3</div>
-                            <div class="stat-label">Role User</div>
+
+                <!-- STATS MINI -->
+                <div class="stats-mini">
+                    <div class="stat-mini">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Role User</div>
+                    </div>
+                    <div class="stat-mini">
+                        <div class="stat-number">📊</div>
+                        <div class="stat-label">Real-time</div>
+                    </div>
+                    <div class="stat-mini">
+                        <div class="stat-number">🖨️</div>
+                        <div class="stat-label">Cetak PDF</div>
+                    </div>
+                </div>
+
+                <!-- MOCKUP SEDERHANA -->
+                <div class="mockup-simple">
+                    <div class="mockup-header">
+                        <div class="mockup-dot"></div>
+                        <div class="mockup-dot"></div>
+                        <div class="mockup-dot"></div>
+                    </div>
+                    <div class="mockup-screen">
+                        <div class="stat-row">
+                            <div class="stat-card-sm"><div class="stat-number-sm">75%</div><div class="stat-label-sm">Rata-rata</div></div>
+                            <div class="stat-card-sm"><div class="stat-number-sm">6</div><div class="stat-label-sm">Mapel</div></div>
+                            <div class="stat-card-sm"><div class="stat-number-sm">A</div><div class="stat-label-sm">Predikat</div></div>
                         </div>
-                        <div class="stat-card">
-                            <div class="stat-number">📊</div>
-                            <div class="stat-label">Real-time</div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-number">🖨️</div>
-                            <div class="stat-label">Cetak PDF</div>
+                        <div class="chart-bars">
+                            <div class="bar" style="height: 25px;"></div>
+                            <div class="bar" style="height: 40px;"></div>
+                            <div class="bar" style="height: 32px;"></div>
+                            <div class="bar" style="height: 45px;"></div>
                         </div>
                     </div>
-                    <div class="mockup-chart">
-                        <div class="chart-bar" style="height: 25px;"></div>
-                        <div class="chart-bar" style="height: 45px;"></div>
-                        <div class="chart-bar" style="height: 35px;"></div>
-                        <div class="chart-bar" style="height: 50px;"></div>
-                        <div class="chart-bar" style="height: 30px;"></div>
+                </div>
+
+                <!-- FEATURES -->
+                <div class="features">
+                    <div class="feature">
+                        <div class="feature-icon"><i class="fas fa-users"></i></div>
+                        <div class="feature-text">
+                            <h4>Multi Role User</h4>
+                            <p>Admin • Guru • Siswa</p>
+                        </div>
                     </div>
-                    <div style="margin-top: 15px; font-size: 11px; color: #6b7280;">
-                        <i class="fas fa-chart-line"></i> Dashboard • Input Nilai • Cetak Raport
+                    <div class="feature">
+                        <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                        <div class="feature-text">
+                            <h4>Kelola Nilai</h4>
+                            <p>Input & hitung otomatis</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon"><i class="fas fa-print"></i></div>
+                        <div class="feature-text">
+                            <h4>Cetak Raport PDF</h4>
+                            <p>Download/print raport</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon"><i class="fas fa-qrcode"></i></div>
+                        <div class="feature-text">
+                            <h4>Verifikasi QR Code</h4>
+                            <p>Cek keaslian raport</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TECH STACK -->
+                <div class="tech-section">
+                    <div class="tech-title">TECH STACK</div>
+                    <div class="tech-stack">
+                        <span class="tech-item"><i class="fab fa-php"></i> PHP</span>
+                        <span class="tech-item"><i class="fas fa-database"></i> MySQL</span>
+                        <span class="tech-item"><i class="fab fa-js"></i> JavaScript</span>
+                        <span class="tech-item"><i class="fab fa-css3-alt"></i> CSS3</span>
+                        <span class="tech-item"><i class="fas fa-qrcode"></i> QR Code</span>
                     </div>
                 </div>
             </div>
 
-            <!-- FEATURES -->
-            <div class="features">
-                <div class="feature">
-                    <div class="feature-icon"><i class="fas fa-users"></i></div>
-                    <div class="feature-text">
-                        <h4>Multi Role User</h4>
-                        <p>Admin • Guru • Siswa</p>
-                    </div>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
-                    <div class="feature-text">
-                        <h4>Kelola Nilai</h4>
-                        <p>Input & hitung otomatis</p>
-                    </div>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon"><i class="fas fa-print"></i></div>
-                    <div class="feature-text">
-                        <h4>Cetak Raport PDF</h4>
-                        <p>Download/print raport</p>
-                    </div>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon"><i class="fas fa-qrcode"></i></div>
-                    <div class="feature-text">
-                        <h4>Verifikasi QR Code</h4>
-                        <p>Cek keaslian raport</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TECH STACK -->
-            <div class="tech-section">
-                <div class="tech-title">
-                    <span>TECH STACK</span>
-                </div>
-                <div class="tech-stack">
-                    <span class="tech-item"><i class="fab fa-php"></i> PHP Native</span>
-                    <span class="tech-item"><i class="fas fa-database"></i> MySQL</span>
-                    <span class="tech-item"><i class="fab fa-js"></i> JavaScript</span>
-                    <span class="tech-item"><i class="fab fa-css3-alt"></i> CSS3</span>
-                    <span class="tech-item"><i class="fas fa-qrcode"></i> QR Code</span>
-                </div>
-            </div>
-
-            <!-- FOOTER DEVELOPER -->
+            <!-- FOOTER -->
             <div class="footer">
                 <div class="developer-name">Ahmad Farid Ridho</div>
                 <div class="developer-role">
                     <i class="fas fa-laptop-code"></i> Full Stack Developer
                 </div>
                 <div class="quote">
-                    <i class="fas fa-heart"></i> Built with passion & late nights | Politeknik Negeri Sriwijaya
+                    <i class="fas fa-heart heart"></i> Built with passion & late nights<br>Politeknik Negeri Sriwijaya
                 </div>
             </div>
         </div>
