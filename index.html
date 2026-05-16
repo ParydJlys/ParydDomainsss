@@ -2,341 +2,479 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>AI Akademik Paryds</title>
-    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/4712/4712035.png">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preview IG - Rapor Digital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        :root { 
-            --bg-deep: #0b0e1a; 
-            --bg-sidebar: #111426; 
-            --accent-purple: #9333ea;
-            --accent-pink: #d946ef;
-            --text-main: #e2e8f0;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        body { 
-            background-color: var(--bg-deep); 
-            font-family: 'Plus Jakarta Sans', sans-serif; 
-            color: var(--text-main); 
-            overflow: hidden; 
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0a0a0a;
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 40px;
         }
 
-        .sidebar-glass { background: var(--bg-sidebar); border-right: 1px solid rgba(255,255,255,0.03); }
-        .card-template { 
-            background: rgba(255, 255, 255, 0.03); 
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: all 0.3s ease;
-        }
-        .card-template:hover { 
-            background: rgba(147, 51, 234, 0.1); 
-            border-color: var(--accent-purple);
-            transform: translateY(-2px);
-        }
-
-        .bubble-ai { 
-            background: rgba(255, 255, 255, 0.03); 
-            border: 1px solid rgba(147, 51, 234, 0.3); 
-            border-radius: 18px;
-            color: #cbd5e1;
-        }
-        .bubble-user { 
-            background: linear-gradient(135deg, #9333ea, #db2777); 
-            border-radius: 18px 18px 4px 18px;
-            color: white;
-            box-shadow: 0 4px 15px rgba(219, 39, 119, 0.3);
+        /* IG POST CARD */
+        .ig-post {
+            width: 1080px;
+            max-width: 100%;
+            background: linear-gradient(145deg, #0b0b14 0%, #120b1a 50%, #0a0a0f 100%);
+            border-radius: 48px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(147,51,234,0.2);
         }
 
-        .suggest-btn {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 8px 16px;
+        /* GLOW ORBS */
+        .orb-1 {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(147,51,234,0.25), transparent);
+            border-radius: 50%;
+            top: -200px;
+            right: -150px;
+            animation: float 20s infinite;
+        }
+
+        .orb-2 {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(236,72,153,0.2), transparent);
+            border-radius: 50%;
+            bottom: -150px;
+            left: -150px;
+            animation: float 25s infinite reverse;
+        }
+
+        .orb-3 {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(124,58,237,0.15), transparent);
+            border-radius: 50%;
+            top: 40%;
+            left: 20%;
+            animation: pulse 8s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, 20px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        /* CONTENT */
+        .content {
+            position: relative;
+            z-index: 10;
+            padding: 50px 45px;
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(124,58,237,0.2);
+            backdrop-filter: blur(10px);
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #c084fc;
+            border: 1px solid rgba(147,51,234,0.3);
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .header h1 {
+            font-size: 58px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #c084fc, #ec4899, #a855f7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+
+        .header .sub {
+            color: #9ca3af;
+            font-size: 18px;
+            letter-spacing: 2px;
+        }
+
+        /* MOCKUP AREA */
+        .mockup-area {
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+            border-radius: 32px;
+            padding: 25px;
+            margin: 30px 0;
+            border: 1px solid rgba(147,51,234,0.3);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .mockup-header {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .mockup-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #f87171;
+        }
+        .mockup-dot:nth-child(2) { background: #fbbf24; }
+        .mockup-dot:nth-child(3) { background: #34d399; }
+
+        .mockup-screen {
+            background: linear-gradient(135deg, #1a0b2e, #0d0d1a);
             border-radius: 20px;
-            font-size: 11px;
-            font-weight: 600;
-            color: #94a3b8;
-            transition: all 0.2s;
+            padding: 25px;
+            text-align: center;
         }
-        .suggest-btn:hover {
-            background: rgba(147, 51, 234, 0.2);
-            border-color: var(--accent-purple);
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: rgba(124,58,237,0.15);
+            border-radius: 20px;
+            padding: 15px 20px;
+            flex: 1;
+            min-width: 100px;
+            text-align: center;
+            border: 1px solid rgba(147,51,234,0.2);
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            color: #c084fc;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        .mockup-chart {
+            height: 60px;
+            background: rgba(124,58,237,0.1);
+            border-radius: 12px;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .chart-bar {
+            width: 60px;
+            height: 35px;
+            background: linear-gradient(180deg, #7c3aed, #ec4899);
+            border-radius: 8px;
+        }
+
+        /* FEATURES GRID */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 35px 0;
+        }
+
+        .feature {
+            background: rgba(124,58,237,0.08);
+            border-radius: 20px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(147,51,234,0.15);
+            transition: all 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-3px);
+            background: rgba(124,58,237,0.15);
+            border-color: rgba(236,72,153,0.4);
+        }
+
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #7c3aed, #ec4899);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
             color: white;
         }
 
-        ::-webkit-scrollbar { width: 4px; }
-        ::-webkit-scrollbar-thumb { background: rgba(147, 51, 234, 0.5); border-radius: 10px; }
+        .feature-text h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 4px;
+        }
 
-        .status-dot { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; }
+        .feature-text p {
+            font-size: 12px;
+            color: #9ca3af;
+        }
 
-        @media (max-width: 768px) {
-            #sidebar { position: fixed; transform: translateX(-100%); z-index: 100; height: 100%; width: 280px; transition: 0.4s; }
-            #sidebar.open { transform: translateX(0); }
+        /* TECH STACK */
+        .tech-section {
+            text-align: center;
+            margin: 35px 0;
+        }
+
+        .tech-title {
+            font-size: 14px;
+            color: #c084fc;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .tech-title::before, .tech-title::after {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #7c3aed, transparent);
+        }
+
+        .tech-stack {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .tech-item {
+            background: rgba(124,58,237,0.12);
+            backdrop-filter: blur(10px);
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #e5e7eb;
+            border: 1px solid rgba(147,51,234,0.25);
+            transition: all 0.3s;
+        }
+
+        .tech-item i {
+            margin-right: 8px;
+            color: #c084fc;
+        }
+
+        .tech-item:hover {
+            transform: translateY(-2px);
+            border-color: #ec4899;
+            background: rgba(236,72,153,0.15);
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(147,51,234,0.2);
+        }
+
+        .developer-name {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .developer-role {
+            font-size: 14px;
+            color: #ec4899;
+            margin: 5px 0;
+        }
+
+        .quote {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 15px;
+        }
+
+        .quote i {
+            color: #ec4899;
+        }
+
+        /* DECORATIVE ELEMENTS */
+        .decor-line {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            width: 100px;
+            height: 100px;
+            border-right: 2px solid rgba(147,51,234,0.2);
+            border-bottom: 2px solid rgba(147,51,234,0.2);
+            border-radius: 0 0 30px 0;
+            z-index: 5;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .content {
+                padding: 30px 25px;
+            }
+            .header h1 {
+                font-size: 40px;
+            }
+            .features {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
-<body class="h-screen flex">
+<body>
+    <div class="ig-post">
+        <!-- ORBS BACKGROUND -->
+        <div class="orb-1"></div>
+        <div class="orb-2"></div>
+        <div class="orb-3"></div>
+        <div class="decor-line"></div>
 
-    <div id="overlay" onclick="toggleMenu()" class="fixed inset-0 bg-black/60 hidden z-50 backdrop-blur-sm"></div>
-
-    <aside id="sidebar" class="sidebar-glass w-72 flex flex-col shrink-0 overflow-y-auto">
-        <div class="p-8">
-            <h1 class="text-xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500">Paryds Academic</h1>
-        </div>
-
-        <div class="px-6 space-y-6 flex-1">
-            <div>
-                <p class="text-[10px] font-bold text-gray-500 uppercase tracking-[0.2em] mb-4">Smart Templates</p>
-                <div class="grid grid-cols-2 gap-3">
-                    <button onclick="useT('Makalah')" class="card-template p-4 rounded-2xl flex flex-col items-center gap-2">
-                        <i class="fas fa-file-alt text-purple-500 text-lg"></i><span class="text-[10px] font-bold">Makalah</span>
-                    </button>
-                    <button onclick="useT('Laporan')" class="card-template p-4 rounded-2xl flex flex-col items-center gap-2">
-                        <i class="fas fa-flask text-blue-400 text-lg"></i><span class="text-[10px] font-bold">Laporan</span>
-                    </button>
-                    <button onclick="useT('PPT')" class="card-template p-4 rounded-2xl flex flex-col items-center gap-2">
-                        <i class="fas fa-desktop text-pink-500 text-lg"></i><span class="text-[10px] font-bold">PPT Materi</span>
-                    </button>
-                    <button onclick="useT('Revisi')" class="card-template p-4 rounded-2xl flex flex-col items-center gap-2">
-                        <i class="fas fa-magic text-green-400 text-lg"></i><span class="text-[10px] font-bold">Revisi</span>
-                    </button>
+        <div class="content">
+            <!-- BADGE -->
+            <div class="header">
+                <div class="badge">
+                    <i class="fas fa-graduation-cap"></i> LATEST PROJECT
                 </div>
+                <h1>📘 RAPOR DIGITAL</h1>
+                <div class="sub">Student Management System</div>
             </div>
 
-            <div id="history-list" class="space-y-2 max-h-60 overflow-y-auto"></div>
-
-            <div class="pt-6 border-t border-white/5">
-                <p class="text-[10px] font-bold text-gray-500 uppercase tracking-[0.2em] mb-4">Estimasi Biaya Joki</p>
-                <div class="space-y-3">
-                    <select id="service-select" onchange="calcTotal()" class="w-full bg-black/40 border border-white/10 rounded-xl p-3 text-[11px] focus:outline-none focus:border-purple-500 text-white">
-                        <option value="0">Pilih Layanan..</option>
-                        <option value="5000">Revisi Per Lembar - 5rb</option>
-                        <option value="15000">Makalah/Laporan - 15rb</option>
-                        <option value="10000">Materi PPT - 10rb</option>
-                    </select>
-                    <div class="flex gap-2">
-                        <input type="number" id="qty-input" value="1" min="1" oninput="calcTotal()" class="w-16 bg-black/40 border border-white/10 rounded-xl p-3 text-center text-[11px] text-white">
-                        <div class="flex-1 bg-purple-500/10 border border-purple-500/20 rounded-xl flex items-center justify-center font-bold text-pink-500 text-xs" id="total-price">Rp 0</div>
-                    </div>
-                    <button onclick="orderViaWA()" class="w-full py-3.5 bg-[#22c55e] hover:bg-[#1db053] text-white text-[11px] font-black rounded-xl flex items-center justify-center gap-2 transition-all">
-                        <i class="fab fa-whatsapp"></i> ORDER VIA WA
-                    </button>
+            <!-- MOCKUP DASHBOARD -->
+            <div class="mockup-area">
+                <div class="mockup-header">
+                    <div class="mockup-dot"></div>
+                    <div class="mockup-dot"></div>
+                    <div class="mockup-dot"></div>
                 </div>
-            </div>
-        </div>
-
-        <div class="p-6 flex gap-2">
-            <button onclick="toggleSettings()" class="flex-1 py-3 bg-white/5 hover:bg-white/10 rounded-xl text-[10px] font-bold uppercase tracking-wider text-gray-400 transition-all"><i class="fas fa-cog mr-2"></i>Setting</button>
-            <button onclick="openAbout()" class="flex-1 py-3 bg-purple-500/10 border border-purple-500/20 rounded-xl text-[10px] font-bold uppercase tracking-wider text-purple-400 transition-all"><i class="fas fa-info-circle mr-2"></i>Info</button>
-        </div>
-    </aside>
-
-    <main class="flex-1 flex flex-col relative overflow-hidden">
-        <header class="h-20 flex items-center px-4 md:px-8 justify-between border-b border-white/5 backdrop-blur-md z-10 shrink-0">
-            <div class="flex items-center gap-4">
-                <button onclick="toggleMenu()" class="md:hidden text-purple-500 text-xl"><i class="fas fa-bars"></i></button>
-                <div class="hidden md:flex items-center gap-3">
-                    <div class="w-10 h-10 bg-purple-600 rounded-xl flex items-center justify-center shadow-lg"><i class="fas fa-robot text-white"></i></div>
-                    <div><h2 class="text-xs font-black uppercase tracking-widest leading-none">AI PARYDS</h2><div class="flex items-center gap-2 mt-1"><div class="status-dot"></div><span class="text-[9px] text-green-500 font-bold uppercase">Active</span></div></div>
-                </div>
-            </div>
-
-            <div class="flex items-center gap-3">
-                <div class="flex items-center gap-3 bg-white/5 border border-white/10 p-1.5 pr-4 rounded-2xl">
-                    <div id="user-avatar" class="w-9 h-9 rounded-full bg-slate-800 flex items-center justify-center border border-white/10 overflow-hidden shrink-0"><i class="fas fa-user text-gray-400 text-xs"></i></div>
-                    <div class="flex flex-col justify-center">
-                        <p id="user-name" class="text-[10px] font-black text-white truncate uppercase tracking-tighter">Guest</p>
-                        <div id="login-wrapper">
-                            <div id="g_id_onload" 
-                                data-client_id="MASUKKAN_ID_CLIENT_LU_DI_SINI" 
-                                data-context="signin"
-                                data-ux_mode="popup"
-                                data-callback="handleCredentialResponse" 
-                                data-auto_prompt="false">
-                            </div>
-                            <div class="g_id_signin" data-type="icon" data-shape="circle" data-theme="filled_black" data-size="small"></div>
+                <div class="mockup-screen">
+                    <div class="stats">
+                        <div class="stat-card">
+                            <div class="stat-number">3</div>
+                            <div class="stat-label">Role User</div>
                         </div>
-                        <button id="btn-logout" onclick="logout()" class="hidden text-[9px] font-bold text-red-500 hover:text-red-400 uppercase tracking-tighter text-left">Logout</button>
+                        <div class="stat-card">
+                            <div class="stat-number">📊</div>
+                            <div class="stat-label">Real-time</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">🖨️</div>
+                            <div class="stat-label">Cetak PDF</div>
+                        </div>
+                    </div>
+                    <div class="mockup-chart">
+                        <div class="chart-bar" style="height: 25px;"></div>
+                        <div class="chart-bar" style="height: 45px;"></div>
+                        <div class="chart-bar" style="height: 35px;"></div>
+                        <div class="chart-bar" style="height: 50px;"></div>
+                        <div class="chart-bar" style="height: 30px;"></div>
+                    </div>
+                    <div style="margin-top: 15px; font-size: 11px; color: #6b7280;">
+                        <i class="fas fa-chart-line"></i> Dashboard • Input Nilai • Cetak Raport
                     </div>
                 </div>
-                <button onclick="createNewChat()" class="px-5 py-2.5 bg-purple-600 hover:bg-purple-500 text-white text-[10px] font-black rounded-xl transition-all uppercase tracking-widest shadow-lg shadow-purple-500/20 shrink-0">Chat Baru</button>
             </div>
-        </header>
 
-        <div id="chat-container" class="flex-1 overflow-y-auto p-6 md:p-12">
-            <div id="welcome-screen" class="h-full flex flex-col items-center justify-center text-center space-y-8 animate-in fade-in duration-700">
-                <div class="space-y-2">
-                    <h2 id="greeting-text" class="text-4xl md:text-5xl font-extrabold text-white">Halo Guest</h2>
-                    <p class="text-2xl md:text-3xl font-bold text-gray-500">Sebaiknya kita mulai dari mana?</p>
+            <!-- FEATURES -->
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon"><i class="fas fa-users"></i></div>
+                    <div class="feature-text">
+                        <h4>Multi Role User</h4>
+                        <p>Admin • Guru • Siswa</p>
+                    </div>
                 </div>
-                <div class="flex flex-wrap justify-center gap-3 max-w-2xl">
-                    <button onclick="quickAsk('Buatkan kerangka makalah tentang ')" class="suggest-btn">📝 Buat Makalah</button>
-                    <button onclick="quickAsk('Bantu saya belajar materi ')" class="suggest-btn">🎓 Bantu belajar</button>
-                    <button onclick="quickAsk('Buat hariku jadi lebih produktif dengan ')" class="suggest-btn">⚡ Lebih produktif</button>
-                    <button onclick="quickAsk('Tulis apa saja tentang ')" class="suggest-btn">✍️ Tulis apa saja</button>
+                <div class="feature">
+                    <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="feature-text">
+                        <h4>Kelola Nilai</h4>
+                        <p>Input & hitung otomatis</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon"><i class="fas fa-print"></i></div>
+                    <div class="feature-text">
+                        <h4>Cetak Raport PDF</h4>
+                        <p>Download/print raport</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon"><i class="fas fa-qrcode"></i></div>
+                    <div class="feature-text">
+                        <h4>Verifikasi QR Code</h4>
+                        <p>Cek keaslian raport</p>
+                    </div>
                 </div>
             </div>
-            <div id="chat-messages" class="space-y-8 hidden"></div>
-        </div>
 
-        <footer class="p-4 md:p-10 shrink-0 bg-gradient-to-t from-[#0b0e1a] via-[#0b0e1a] to-transparent">
-            <div class="max-w-4xl mx-auto">
-                <div class="flex items-end gap-3 bg-[#161a2e] border border-white/10 p-2 md:p-3 rounded-2xl shadow-2xl focus-within:border-purple-500/50 transition-all">
-                    <textarea id="user-input" rows="1" placeholder="Minta AI Paryds..." class="flex-1 bg-transparent px-3 py-2 text-sm text-white focus:outline-none resize-none max-h-32 leading-relaxed"></textarea>
-                    <button onclick="handleChat()" class="w-10 h-10 md:w-12 md:h-12 bg-purple-600 hover:bg-purple-500 text-white rounded-xl flex items-center justify-center transition-all shrink-0 shadow-lg shadow-purple-600/20"><i class="fas fa-paper-plane text-xs md:text-base"></i></button>
+            <!-- TECH STACK -->
+            <div class="tech-section">
+                <div class="tech-title">
+                    <span>TECH STACK</span>
                 </div>
-                <div class="mt-4 pb-2 md:pb-0">
-                    <p class="text-[7px] md:text-[9px] text-center text-gray-600 font-bold tracking-[0.3em] md:tracking-[0.5em] uppercase opacity-50">© 2026 Ahmad Farid Ridho | Smart Academic Assistant</p>
+                <div class="tech-stack">
+                    <span class="tech-item"><i class="fab fa-php"></i> PHP Native</span>
+                    <span class="tech-item"><i class="fas fa-database"></i> MySQL</span>
+                    <span class="tech-item"><i class="fab fa-js"></i> JavaScript</span>
+                    <span class="tech-item"><i class="fab fa-css3-alt"></i> CSS3</span>
+                    <span class="tech-item"><i class="fas fa-qrcode"></i> QR Code</span>
                 </div>
             </div>
-        </footer>
-    </main>
 
-    <div id="modal-about" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden flex items-center justify-center z-[200] p-4">
-        <div class="bg-[#111426] border border-white/10 w-full max-w-md rounded-[2.5rem] p-8 md:p-10 text-center relative overflow-hidden shadow-2xl">
-            <button onclick="closeAbout()" class="absolute top-6 right-6 text-gray-500 hover:text-white transition-colors"><i class="fas fa-times"></i></button>
-            <div class="w-20 h-20 bg-gradient-to-br from-purple-600 to-pink-600 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-xl shadow-purple-500/20"><i class="fas fa-robot text-white text-3xl"></i></div>
-            <h3 class="text-2xl font-black mb-4 uppercase tracking-tighter text-white">AI PARYDS</h3>
-            <div class="space-y-4 text-left mb-8">
-                <div class="bg-white/5 p-4 rounded-2xl border border-white/5">
-                    <p class="text-[10px] font-bold text-purple-400 uppercase tracking-widest mb-1">Deskripsi</p>
-                    <p class="text-[11px] text-gray-300 leading-relaxed">Sistem kecerdasan buatan berbasis LLM yang dirancang khusus untuk membantu mahasiswa dalam mengolah data akademik secara instan.</p>
+            <!-- FOOTER DEVELOPER -->
+            <div class="footer">
+                <div class="developer-name">Ahmad Farid Ridho</div>
+                <div class="developer-role">
+                    <i class="fas fa-laptop-code"></i> Full Stack Developer
                 </div>
-                <div class="bg-white/5 p-4 rounded-2xl border border-white/5">
-                    <p class="text-[10px] font-bold text-pink-400 uppercase tracking-widest mb-1">Tujuan</p>
-                    <p class="text-[11px] text-gray-300 leading-relaxed">Mempermudah pembuatan struktur karya ilmiah, revisi naskah, hingga otomatisasi pembuatan materi presentasi dengan akurasi tinggi.</p>
+                <div class="quote">
+                    <i class="fas fa-heart"></i> Built with passion & late nights | Politeknik Negeri Sriwijaya
                 </div>
             </div>
-            <button onclick="giveRating()" class="w-full py-4 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white rounded-2xl text-xs font-black transition-all flex items-center justify-center gap-3"><i class="fas fa-star text-yellow-300"></i> BERI RATING & FEEDBACK</button>
-            <p class="mt-6 text-[9px] text-gray-500 font-bold uppercase tracking-widest">Developed by Ahmad Farid Ridho</p>
         </div>
     </div>
-
-    <div id="modal-settings" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden flex items-center justify-center z-[200] p-4">
-        <div class="bg-[#111426] border border-white/10 w-full max-w-sm rounded-[2rem] p-8 text-center relative">
-            <h3 class="font-black mb-6 uppercase text-sm tracking-widest text-white">Pengaturan</h3>
-            <button onclick="clearAllHistory()" class="w-full py-4 bg-red-500/10 text-red-500 rounded-2xl text-[11px] font-black border border-red-500/20 hover:bg-red-500/20 transition-all mb-4">HAPUS SEMUA RIWAYAT CHAT</button>
-            <button onclick="toggleSettings()" class="w-full py-3 text-gray-500 font-bold text-[11px] uppercase hover:text-white transition-all">Tutup</button>
-        </div>
-    </div>
-
-    <script>
-        const GROQ_API_KEY = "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";
-        let currentChatId = Date.now().toString();
-        let allChats = JSON.parse(localStorage.getItem('paryd_chats')) || {};
-
-        function parseJwt(token) {
-            var base64Url = token.split('.')[1];
-            var base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-            return JSON.parse(window.atob(base64));
-        }
-
-        function handleCredentialResponse(response) {
-            const userData = parseJwt(response.credential);
-            localStorage.setItem('paryds_user', JSON.stringify(userData));
-            updateAuthUI(userData);
-            Swal.fire({title: 'Berhasil!', text: `Welcome, ${userData.given_name}`, icon: 'success', background: '#0b0e1a', color: '#fff'});
-        }
-
-        function updateAuthUI(user) {
-            const avatar = document.getElementById('user-avatar');
-            const name = document.getElementById('user-name');
-            const greeting = document.getElementById('greeting-text');
-            const logoutBtn = document.getElementById('btn-logout');
-            const loginWrapper = document.getElementById('login-wrapper');
-            if(user) {
-                avatar.innerHTML = `<img src="${user.picture}" class="w-full h-full object-cover">`;
-                name.innerText = user.name;
-                if(greeting) greeting.innerText = `Halo ${user.given_name || user.name}`;
-                loginWrapper.classList.add('hidden');
-                logoutBtn.classList.remove('hidden');
-            } else {
-                avatar.innerHTML = `<i class="fas fa-user text-gray-400 text-xs"></i>`;
-                name.innerText = "Guest";
-                if(greeting) greeting.innerText = "Halo Guest";
-                loginWrapper.classList.remove('hidden');
-                logoutBtn.classList.add('hidden');
-            }
-        }
-
-        function logout() { localStorage.removeItem('paryds_user'); location.reload(); }
-
-        window.onload = function() {
-            renderH();
-            const savedUser = JSON.parse(localStorage.getItem('paryds_user'));
-            if(savedUser) updateAuthUI(savedUser);
-        };
-
-        async function handleChat() {
-            const input = document.getElementById('user-input');
-            const val = input.value.trim();
-            if(!val) return;
-            document.getElementById('welcome-screen').classList.add('hidden');
-            document.getElementById('chat-messages').classList.remove('hidden');
-            if(!allChats[currentChatId]) allChats[currentChatId] = { title: val.substring(0, 30), messages: [] };
-            addMsg(val, 'user');
-            allChats[currentChatId].messages.push({ role: "user", content: val });
-            input.value = "";
-            try {
-                const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-                    method: "POST",
-                    headers: { "Authorization": `Bearer ${GROQ_API_KEY}`, "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        model: "llama-3.3-70b-versatile",
-                        messages: [{role: "system", content: "Kamu AI Paryds, asisten akademik cerdas."}, ...allChats[currentChatId].messages]
-                    })
-                });
-                const data = await res.json();
-                const aiRes = data.choices[0].message.content;
-                allChats[currentChatId].messages.push({ role: "assistant", content: aiRes });
-                addMsg(aiRes, 'ai');
-                save();
-            } catch(e) { console.error(e); }
-        }
-
-        function addMsg(c, s) {
-            const cont = document.getElementById('chat-messages');
-            const d = document.createElement('div');
-            d.className = `flex flex-col ${s === 'user' ? 'items-end' : 'items-start'}`;
-            d.innerHTML = `<div class="${s === 'user' ? 'bubble-user' : 'bubble-ai'} p-5 px-6 max-w-[85%] text-[13px] leading-relaxed shadow-lg">${s === 'ai' ? marked.parse(c) : c}</div>`;
-            cont.appendChild(d);
-            const parent = document.getElementById('chat-container');
-            parent.scrollTo({ top: parent.scrollHeight, behavior: 'smooth' });
-        }
-
-        function quickAsk(text) { document.getElementById('user-input').value = text; document.getElementById('user-input').focus(); }
-        function createNewChat() { currentChatId = Date.now().toString(); document.getElementById('chat-messages').innerHTML = ''; document.getElementById('chat-messages').classList.add('hidden'); document.getElementById('welcome-screen').classList.remove('hidden'); renderH(); }
-        function save() { localStorage.setItem('paryd_chats', JSON.stringify(allChats)); renderH(); }
-        function renderH() {
-            const l = document.getElementById('history-list'); l.innerHTML = '';
-            Object.keys(allChats).sort().reverse().forEach(id => {
-                const d = document.createElement('div');
-                d.className = `p-3 px-4 text-[10px] rounded-xl cursor-pointer truncate ${id === currentChatId ? 'bg-purple-500/20 text-white font-bold' : 'text-gray-500 hover:bg-white/5'}`;
-                d.onclick = () => { 
-                    currentChatId = id; 
-                    document.getElementById('welcome-screen').classList.add('hidden');
-                    const msgArea = document.getElementById('chat-messages');
-                    msgArea.innerHTML = ''; msgArea.classList.remove('hidden');
-                    allChats[id].messages.forEach(m => addMsg(m.content, m.role === 'user' ? 'user' : 'ai')); 
-                };
-                d.innerHTML = `<i class="fas fa-history mr-2 opacity-30"></i> ${allChats[id].title}`;
-                l.appendChild(d);
-            });
-        }
-        function toggleMenu() { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('overlay').classList.toggle('hidden'); }
-        function toggleSettings() { document.getElementById('modal-settings').classList.toggle('hidden'); }
-        function clearAllHistory() { allChats = {}; localStorage.removeItem('paryd_chats'); createNewChat(); toggleSettings(); Swal.fire({title: 'Dibersihkan!', icon: 'success', background: '#0b0e1a', color: '#fff'}); }
-        function openAbout() { document.getElementById('modal-about').classList.remove('hidden'); }
-        function closeAbout() { document.getElementById('modal-about').classList.add('hidden'); }
-        function giveRating() { window.open(`https://wa.me/6289687783535?text=${encodeURIComponent("Halo Farid, saya mau kasih rating dan feedback untuk AI Paryds: ")}`); }
-        function useT(t) { quickAsk(t === 'Makalah' ? 'Buatkan kerangka makalah: ' : t === 'Laporan' ? 'Buatkan laporan praktikum: ' : t === 'PPT' ? 'Buat materi PPT: ' : 'Revisi kalimat ini: '); }
-        function calcTotal() { const b = parseInt(document.getElementById('service-select').value); const q = parseInt(document.getElementById('qty-input').value) || 1; document.getElementById('total-price').innerText = "Rp " + (b*q).toLocaleString('id-ID'); }
-        function orderViaWA() { const s = document.getElementById('service-select'); if(s.value != "0") window.open(`https://wa.me/6289687783535?text=Halo Paryds, saya mau order ${s.options[s.selectedIndex].text}`); }
-        document.getElementById('user-input').addEventListener('keypress', (e) => { if(e.key==='Enter' && !e.shiftKey) { e.preventDefault(); handleChat(); } });
-    </script>
 </body>
 </html>
